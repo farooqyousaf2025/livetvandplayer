@@ -74,11 +74,20 @@ class SettingsBrowseFragment : BrowseFragment() {
         val context = context ?: return
         val rowsAdapter = ArrayObjectAdapter(ListRowPresenter())
         val autoLogos = LogoSearcher.autoDownloadEnabled(context)
+        val profile = PlaybackSettings.profile(context)
+        val audioOnly = PlaybackSettings.audioOnly(context)
+        val autoLogoLabel = when {
+            profile == PlaybackProfile.DATA_SAVER -> R.string.settings_auto_logos_data_saver
+            autoLogos -> R.string.settings_auto_logos
+            else -> R.string.settings_auto_logos_off
+        }
         val settings = ArrayObjectAdapter(actionRowPresenter).apply {
             add(SettingsActionItem(TYPE_IMPORT, context.getString(R.string.settings_import)))
             add(SettingsActionItem(TYPE_CHECK_ALL, context.getString(R.string.settings_check_all)))
             add(SettingsActionItem(TYPE_DOWNLOAD_LOGOS, context.getString(R.string.logo_download_title)))
-            add(SettingsActionItem(TYPE_AUTO_LOGOS, context.getString(if (autoLogos) R.string.settings_auto_logos else R.string.settings_auto_logos_off)))
+            add(SettingsActionItem(TYPE_PLAYBACK_PROFILE, context.getString(R.string.settings_playback_profile_current, context.getString(profile.labelRes))))
+            add(SettingsActionItem(TYPE_AUDIO_ONLY, context.getString(if (audioOnly) R.string.settings_audio_only_on else R.string.settings_audio_only_off)))
+            add(SettingsActionItem(TYPE_AUTO_LOGOS, context.getString(autoLogoLabel)))
             add(SettingsActionItem(TYPE_REMOTE, context.getString(R.string.settings_remote_playlists)))
             add(SettingsActionItem(TYPE_BACKUP, context.getString(R.string.settings_backup_create)))
             add(SettingsActionItem(TYPE_RESTORE, context.getString(R.string.settings_backup_restore)))
@@ -121,6 +130,8 @@ class SettingsBrowseFragment : BrowseFragment() {
             TYPE_IMPORT -> startActivityForResult(pickPlaylistIntent(), REQUEST_IMPORT_PLAYLIST)
             TYPE_CHECK_ALL -> confirmValidation(playlists, allPlaylists = true)
             TYPE_DOWNLOAD_LOGOS -> LogoDownloadActivity.startActivity(context)
+            TYPE_PLAYBACK_PROFILE -> showPlaybackProfileDialog()
+            TYPE_AUDIO_ONLY -> toggleAudioOnly()
             TYPE_AUTO_LOGOS -> toggleAutoLogos()
             TYPE_REMOTE -> showRemoteManager()
             TYPE_BACKUP -> createBackup()
@@ -151,8 +162,52 @@ class SettingsBrowseFragment : BrowseFragment() {
             .show()
     }
 
+    private fun showPlaybackProfileDialog() {
+        val context = context ?: return
+        val current = PlaybackSettings.profile(context)
+        val profiles = PlaybackProfile.entries
+        val labels = profiles.map { context.getString(it.labelRes) }.toTypedArray()
+        AlertDialog.Builder(context)
+            .setTitle(R.string.settings_playback_profile)
+            .setSingleChoiceItems(labels, current.ordinal) { dialog, which ->
+                dialog.dismiss()
+                val selected = profiles[which]
+                if (selected != current) {
+                    PlaybackSettings.setProfile(context, selected)
+                    updateAdapter()
+                    val applied = context.getString(
+                        R.string.player_improve_profile_applied,
+                        context.getString(selected.labelRes)
+                    )
+                    Toast.makeText(
+                        context,
+                        "$applied. ${context.getString(selected.summaryRes)}",
+                        Toast.LENGTH_LONG
+                    ).show()
+                }
+            }
+            .setNegativeButton(android.R.string.cancel, null)
+            .show()
+    }
+
+    private fun toggleAudioOnly() {
+        val context = context ?: return
+        val enabled = !PlaybackSettings.audioOnly(context)
+        PlaybackSettings.setAudioOnly(context, enabled)
+        updateAdapter()
+        Toast.makeText(
+            context,
+            if (enabled) R.string.settings_audio_only_enabled else R.string.settings_audio_only_disabled,
+            Toast.LENGTH_SHORT
+        ).show()
+    }
+
     private fun toggleAutoLogos() {
         val context = context ?: return
+        if (PlaybackSettings.profile(context) == PlaybackProfile.DATA_SAVER) {
+            Toast.makeText(context, R.string.settings_data_saver_logo_notice, Toast.LENGTH_LONG).show()
+            return
+        }
         val enabled = !LogoSearcher.autoDownloadEnabled(context)
         LogoSearcher.setAutoDownload(context, enabled)
         Toast.makeText(
@@ -550,6 +605,8 @@ class SettingsBrowseFragment : BrowseFragment() {
         private const val TYPE_IMPORT = "settings_import"
         private const val TYPE_CHECK_ALL = "settings_check_all"
         private const val TYPE_DOWNLOAD_LOGOS = "settings_download_logos"
+        private const val TYPE_PLAYBACK_PROFILE = "settings_playback_profile"
+        private const val TYPE_AUDIO_ONLY = "settings_audio_only"
         private const val TYPE_AUTO_LOGOS = "settings_auto_logos"
         private const val TYPE_REMOTE = "settings_remote"
         private const val TYPE_BACKUP = "settings_backup"

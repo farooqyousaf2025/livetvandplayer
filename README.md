@@ -6,6 +6,7 @@ A native Android TV and phone app built with Kotlin, Media3/ExoPlayer, and a rem
 
 - **Two-pane category browser:** choose a category on the left; the right pane shows only that category as a responsive logo-card grid.
 - **Live TV player:** HLS playback, automatic retry with backoff, previous/next channel and category navigation, numeric tuning, video quality, audio and subtitle selection, play/pause, and sleep timer.
+- **Low-bandwidth playback:** persistent Data Saver, Balanced, and High Quality profiles with Media3 bitrate limits, profile-specific buffering, and an audio-only mode. Data Saver reuses cached logos and pauses automatic logo downloads; manual logo downloads remain available.
 - **Custom categories:** create, rename, delete, add, remove, and reorder channels. Counts include only channels that still resolve in the current playlists.
 - **Permanent channel logos:** logos are cached in app-private storage and reused across sessions. Automatic first-use downloads can be enabled or disabled in Settings.
 - **Safer playlist tools:** import local M3U8 playlists, manage remote playlists, refresh them manually or periodically, preview validation results, and apply cleanup only after confirmation. Temporarily unavailable (`UNKNOWN`) channels are retained.
@@ -100,6 +101,20 @@ adb shell am start -n com.tvlive.tv/.DashboardActivity
 | 0–9 in live player | Enter a channel number |
 | Menu / Info | Show or hide player controls |
 
+## Low-bandwidth playback
+
+Choose **Playback Profile** in Settings or open the player controls and select **Profile**:
+
+| Profile | Video limit | Audio limit | Buffering | Logo behavior |
+| --- | --- | --- | --- | --- |
+| Data Saver | 600 kbps | 96 kbps | 15–30 seconds | Cached logos only; no automatic downloads |
+| Balanced | 2.5 Mbps | 160 kbps | 30–60 seconds | Follows the automatic-logo setting |
+| High Quality | Best available | Best available | 60–120 seconds | Follows the automatic-logo setting |
+
+**Audio Only** disables video tracks to reduce data usage and shows an on-screen audio-only indicator. Both the profile and audio-only preference are saved on the device. Changing either option in the player reloads the current stream near its existing position.
+
+Bitrate caps work when the stream exposes adaptive tracks. A stream that publishes only one fixed video/audio quality may still use more data than the selected cap. Manual track choices above the active cap are blocked so they do not silently defeat the profile.
+
 ## Permissions and storage
 
 - Internet access is used for streams, remote playlists, and optional logo downloads.
@@ -119,6 +134,7 @@ app/src/main/java/com/tvlive/tv/
   DashboardActivity.kt              Dashboard and section navigation
   CategoriesActivity.kt            Category sidebar and channel-card grid
   ChannelPlayerActivity.kt         Live playback and player controls
+  PlaybackQuality.kt               Persistent bandwidth profiles and buffer policy
   CustomCategoriesActivity.kt      Custom category list
   CustomCategoryEditorActivity.kt  Custom category editor
   ChannelPickerActivity.kt         Add/remove channel picker
@@ -144,10 +160,11 @@ app/src/test/java/com/tvlive/tv/      JVM unit tests
 The current source has been checked with:
 
 - Kotlin compilation
-- 13 JVM unit tests
+- 17 JVM unit tests
 - Android lint with zero errors
 - Debug APK assembly
 - On-device category filtering, launcher registration, card-grid focus, and multi-row scrolling checks on Android 10 / API 29
+- On-device playback-profile selection, Data Saver logo behavior, audio-only indicator, and preference persistence checks on Android 10 / API 29
 
 Lint still reports non-blocking warnings, mainly deprecated platform/Leanback APIs, older dependency notices, and layout/style suggestions.
 

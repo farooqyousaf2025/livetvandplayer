@@ -22,6 +22,7 @@ import androidx.media3.common.TrackSelectionOverride
 import androidx.media3.common.Tracks
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
@@ -65,12 +66,16 @@ class ChannelPlayerActivity : Activity() {
     private lateinit var controlsPanel: View
     private lateinit var controlStatus: TextView
     private lateinit var sleepRemaining: TextView
+    private lateinit var profileView: TextView
+    private lateinit var audioOnlyIndicator: TextView
     private lateinit var retryButton: Button
     private lateinit var errorRetryButton: Button
     private lateinit var playPauseButton: Button
     private lateinit var channelsButton: Button
     private lateinit var qualityButton: Button
+    private lateinit var profileButton: Button
     private lateinit var audioButton: Button
+    private lateinit var audioOnlyButton: Button
     private lateinit var subtitleButton: Button
     private lateinit var sleepButton: Button
 
@@ -132,12 +137,16 @@ class ChannelPlayerActivity : Activity() {
         controlsPanel = findViewById(R.id.player_controls)
         controlStatus = findViewById(R.id.player_control_status)
         sleepRemaining = findViewById(R.id.player_sleep_remaining)
+        profileView = findViewById(R.id.player_profile)
+        audioOnlyIndicator = findViewById(R.id.player_audio_only)
         retryButton = findViewById(R.id.player_retry_button)
         errorRetryButton = findViewById(R.id.player_error_retry)
         playPauseButton = findViewById(R.id.player_play_pause_button)
         channelsButton = findViewById(R.id.player_channels_button)
         qualityButton = findViewById(R.id.player_quality_button)
+        profileButton = findViewById(R.id.player_profile_button)
         audioButton = findViewById(R.id.player_audio_button)
+        audioOnlyButton = findViewById(R.id.player_audio_only_button)
         subtitleButton = findViewById(R.id.player_subtitle_button)
         sleepButton = findViewById(R.id.player_sleep_button)
     }
@@ -148,10 +157,13 @@ class ChannelPlayerActivity : Activity() {
         playPauseButton.setOnClickListener { togglePlayback() }
         channelsButton.setOnClickListener { showChannelPicker() }
         qualityButton.setOnClickListener { showTrackDialog(C.TRACK_TYPE_VIDEO) }
+        profileButton.setOnClickListener { showPlaybackProfileDialog() }
         audioButton.setOnClickListener { showTrackDialog(C.TRACK_TYPE_AUDIO) }
+        audioOnlyButton.setOnClickListener { toggleAudioOnly() }
         subtitleButton.setOnClickListener { showTrackDialog(C.TRACK_TYPE_TEXT) }
         sleepButton.setOnClickListener { showSleepTimerDialog() }
         playerView.setOnClickListener { showControls(focusFirst = true) }
+        updatePlaybackOptionLabels()
         updatePlayPauseButton()
     }
 
@@ -343,8 +355,18 @@ class ChannelPlayerActivity : Activity() {
             .setUserAgent(headers["User-Agent"] ?: DEFAULT_USER_AGENT)
         if (headers.isNotEmpty()) httpFactory.setDefaultRequestProperties(headers)
 
+        val profile = PlaybackSettings.profile(this)
+        val loadControl = DefaultLoadControl.Builder()
+            .setBufferDurationsMs(
+                profile.minBufferMs,
+                profile.maxBufferMs,
+                profile.bufferForPlaybackMs,
+                profile.bufferForRebufferMs
+            )
+            .build()
         val exo = ExoPlayer.Builder(this)
             .setMediaSourceFactory(DefaultMediaSourceFactory(httpFactory))
+            .setLoadControl(loadControl)
             .build()
 
         val listener = object : Player.Listener {
@@ -386,8 +408,14 @@ class ChannelPlayerActivity : Activity() {
 
         playbackListener = listener
         player = exo
+        exo.trackSelectionParameters = exo.trackSelectionParameters.buildUpon()
+            .setMaxVideoBitrate(profile.maxVideoBitrate)
+            .setMaxAudioBitrate(profile.maxAudioBitrate)
+            .setTrackTypeDisabled(C.TRACK_TYPE_VIDEO, PlaybackSettings.audioOnly(this))
+            .build()
         exo.addListener(listener)
         playerView.player = exo
+        updatePlaybackOptionLabels()
         exo.setMediaItem(MediaItem.fromUri(channel.url), startPositionMs.coerceAtLeast(0L))
         exo.prepare()
         exo.playWhenReady = playWhenReady
@@ -507,6 +535,63 @@ class ChannelPlayerActivity : Activity() {
 
     // ------------------------------------------------------------------ Media3 track selection
 
+    private fun showPlaybackProfileDialog() {
+        val current = PlaybackSettings.profile(this)
+        val profiles = PlaybackProfile.entries
+        val labels = profiles.map { getString(it.labelRes) }.toTypedArray()
+        showDialog(
+            AlertDialog.Builder(this)
+                .setTitle(R.string.player_improve_profile_title)
+                .setSingleChoiceItems(labels, current.ordinal) { dialog, which ->
+                    dialog.dismiss()
+                    val selected = profiles[which]
+                    if (selected != current) {
+                        PlaybackSettings.setProfile(this, selected)
+                        restartPlaybackWithPreferences()
+                        val applied = getString(R.string.player_improve_profile_applied, getString(selected.labelRes))
+                        showTransientMessage("$applied. ${getString(selected.summaryRes)}")
+                    }
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+        )
+    }
+
+    private fun toggleAudioOnly() {
+        val enabled = !PlaybackSettings.audioOnly(this)
+        PlaybackSettings.setAudioOnly(this, enabled)
+        restartPlaybackWithPreferences()
+        showTransientMessage(getString(if (enabled) R.string.player_improve_audio_only_enabled else R.string.player_improve_audio_only_disabled))
+    }
+
+    private fun restartPlaybackWithPreferences() {
+        val currentPlayer = player
+        val position = currentPlayer?.takeIf { it.playbackState != Player.STATE_ENDED }?.currentPosition
+            ?: resumePositionMs
+        val playWhenReady = currentPlayer?.playWhenReady ?: resumePlayWhenReady
+        retryAttempts = 0
+        currentChannel?.let { play(it, position, playWhenReady) }
+    }
+
+    private fun updatePlaybackOptionLabels() {
+        val profile = PlaybackSettings.profile(this)
+        val audioOnly = PlaybackSettings.audioOnly(this)
+        val profileLabel = getString(profile.labelRes)
+        profileView.text = profileLabel
+        profileButton.contentDescription = getString(R.string.player_improve_profile_applied, profileLabel) +
+            ". " + getString(profile.summaryRes) + " " + getString(R.string.player_improve_profile_limit_note)
+        audioOnlyButton.contentDescription = getString(
+            if (audioOnly) R.string.player_improve_audio_only_on else R.string.player_improve_audio_only_off
+        )
+        audioOnlyButton.isSelected = audioOnly
+        audioOnlyIndicator.visibility = if (audioOnly) View.VISIBLE else View.GONE
+        currentChannel?.let {
+            playerView.contentDescription = getString(
+                if (audioOnly) R.string.player_improve_audio_only_now_playing else R.string.player_improve_now_playing,
+                it.name
+            )
+        }
+    }
+
     private fun showTrackDialog(type: Int) {
         val currentPlayer = player ?: return
         val groups = currentPlayer.currentTracks.groups.filter { it.type == type }
@@ -584,6 +669,17 @@ class ChannelPlayerActivity : Activity() {
         optionIndex: Int
     ) {
         val currentPlayer = player ?: return
+        if (group != null && trackIndex >= 0 && (type == C.TRACK_TYPE_VIDEO || type == C.TRACK_TYPE_AUDIO)) {
+            val profile = PlaybackSettings.profile(this)
+            val limit = if (type == C.TRACK_TYPE_VIDEO) profile.maxVideoBitrate else profile.maxAudioBitrate
+            val bitrate = group.getTrackFormat(trackIndex).bitrate
+            if (limit != Int.MAX_VALUE && bitrate > limit) {
+                showTransientMessage(
+                    getString(R.string.player_improve_track_exceeds_profile, getString(profile.labelRes))
+                )
+                return
+            }
+        }
         val builder = currentPlayer.trackSelectionParameters.buildUpon()
         val subtitlesOff = type == C.TRACK_TYPE_TEXT && optionIndex == 0
         if (type == C.TRACK_TYPE_TEXT) {
@@ -616,7 +712,8 @@ class ChannelPlayerActivity : Activity() {
 
     private fun audioTrackLabel(format: Format): String {
         val channels = if (format.channelCount > 0) " · ${format.channelCount} ch" else ""
-        return languageLabel(format) + channels
+        val bitrate = if (format.bitrate > 0) " · ${format.bitrate / 1000} kbps" else ""
+        return languageLabel(format) + channels + bitrate
     }
 
     private fun subtitleTrackLabel(format: Format): String =

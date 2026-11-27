@@ -51,6 +51,9 @@ object LogoSearcher {
     fun autoDownloadEnabled(context: Context): Boolean =
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getBoolean(AUTO_DOWNLOAD, true)
 
+    fun automaticDownloadsAllowed(context: Context): Boolean =
+        autoDownloadEnabled(context) && PlaybackSettings.profile(context) != PlaybackProfile.DATA_SAVER
+
     fun setAutoDownload(context: Context, enabled: Boolean) {
         context.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putBoolean(AUTO_DOWNLOAD, enabled).apply()
     }
@@ -76,7 +79,7 @@ object LogoSearcher {
     suspend fun ensureLogo(context: Context, channel: Channel): String? {
         val appContext = context.applicationContext
         resolveCachedLogo(appContext, channel)?.let { return it }
-        if (!autoDownloadEnabled(appContext)) return null
+        if (!automaticDownloadsAllowed(appContext)) return null
 
         val key = Channel.identityKey(channel)
         val (deferred, isNew) = synchronized(inFlightLock) {
@@ -101,7 +104,7 @@ object LogoSearcher {
     }
 
     fun ensureLogoAsync(context: Context, channel: Channel) {
-        if (!autoDownloadEnabled(context)) return
+        if (!automaticDownloadsAllowed(context)) return
         scope.launch { ensureLogo(context, channel) }
     }
 

@@ -38,4 +38,12 @@
     <string name="settings_remote_refreshed">Remote playlist refreshed</string>
     <string name="settings_remote_refresh_failed">Could not refresh the remote playlist</string>
     <string name="settings_remote_delete_message">Delete “%1$s” from remote playlist management? Its downloaded playlist file will be kept.</string>
+    <string name="settings_playback_profile">Playback Profile</string>
+    <string name="settings_playback_profile_current">Playback Profile: %1$s</string>
+    <string name="settings_audio_only_on">Audio Only: ON</string>
+    <string name="settings_audio_only_off">Audio Only: OFF</string>
+    <string name="settings_audio_only_enabled">Audio-only playback enabled</string>
+    <string name="settings_audio_only_disabled">Video playback enabled</string>
+    <string name="settings_auto_logos_data_saver">Auto Logo Download: OFF (Data Saver)</string>
+    <string name="settings_data_saver_logo_notice">Data Saver keeps automatic logo downloads off. Choose another playback profile to enable them.</string>
 </resources>

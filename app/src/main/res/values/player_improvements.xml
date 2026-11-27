@@ -12,6 +12,7 @@
     <string name="player_improve_controls_hint">◀ ▶ Channel • ▲ ▼ Category • 0–9 Number • MENU Controls • BACK Exit</string>
     <string name="player_improve_controls_focus_hint">D-pad Navigate • OK Select • BACK Hide controls</string>
     <string name="player_improve_now_playing">Now playing: %1$s</string>
+    <string name="player_improve_audio_only_now_playing">Audio only: %1$s</string>
     <string name="player_improve_channel_position">Channel %1$d of %2$d</string>
     <string name="player_improve_channel_picker_label">%1$d. %2$s</string>
     <string name="player_improve_channels_title">Choose channel</string>
@@ -33,6 +34,25 @@
     <string name="player_improve_video_track">Video</string>
     <string name="player_improve_unknown_language">Unknown language</string>
     <string name="player_improve_track_selected">Selected: %1$s</string>
+    <string name="player_improve_track_exceeds_profile">The selected track exceeds the current %1$s bitrate limit. Choose a lower track or change the playback profile.</string>
+
+    <!-- Low-bandwidth playback profiles. -->
+    <string name="player_improve_profile">Profile</string>
+    <string name="player_improve_profile_title">Playback profile</string>
+    <string name="player_improve_profile_data_saver">Data Saver</string>
+    <string name="player_improve_profile_balanced">Balanced</string>
+    <string name="player_improve_profile_high_quality">High Quality</string>
+    <string name="player_improve_profile_data_saver_summary">Lowest data: up to 600 kbps video, 96 kbps audio and a smaller buffer. Automatic logo downloads are paused.</string>
+    <string name="player_improve_profile_balanced_summary">Adaptive quality up to 2.5 Mbps video and 160 kbps audio with moderate buffering.</string>
+    <string name="player_improve_profile_high_quality_summary">Best available quality with larger buffering. Uses more data and memory.</string>
+    <string name="player_improve_profile_limit_note">Bitrate limits apply when a stream provides adaptive tracks. Single-quality streams may still use more data.</string>
+    <string name="player_improve_profile_applied">Playback profile: %1$s</string>
+    <string name="player_improve_audio_only">Audio Only</string>
+    <string name="player_improve_audio_only_on">Audio only: ON</string>
+    <string name="player_improve_audio_only_off">Audio only: OFF</string>
+    <string name="player_improve_audio_only_indicator">Audio only</string>
+    <string name="player_improve_audio_only_enabled">Audio-only playback enabled</string>
+    <string name="player_improve_audio_only_disabled">Video playback enabled</string>
 
     <!-- Sleep timer. -->
     <string name="player_improve_sleep_title">Sleep timer</string>
