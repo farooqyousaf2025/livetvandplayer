@@ -41,9 +41,6 @@ class LocalFilesActivity : Activity() {
         grid = findViewById(R.id.local_files_grid)
         emptyView = findViewById(R.id.local_empty)
         countView = findViewById(R.id.local_count)
-        grid.onItemClickListener = android.widget.AdapterView.OnItemClickListener { _, _, position, _ ->
-            items.getOrNull(position)?.let { LocalFilePlayerActivity.startActivity(this, it.uri, it.name) }
-        }
         findViewById<android.widget.Button>(R.id.local_browse_folder).setOnClickListener {
             LocalFolderBrowserActivity.startActivity(this)
         }
@@ -98,7 +95,10 @@ class LocalFilesActivity : Activity() {
             emptyView.text = getString(R.string.local_no_files)
             countView.text = if (items.isEmpty()) getString(R.string.local_no_files)
             else resources.getQuantityString(R.plurals.local_file_count, items.size, items.size)
-            if (items.isNotEmpty()) grid.requestFocus()
+            if (items.isNotEmpty()) {
+                grid.setSelection(0)
+                grid.post { grid.getChildAt(0)?.requestFocus() }
+            }
         }
     }
 
@@ -111,32 +111,37 @@ class LocalFilesActivity : Activity() {
             MediaStore.Video.Media.DURATION,
             MediaStore.Video.Media.SIZE
         )
-        runCatching {
-            contentResolver.query(
-                MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
-                projection,
-                null,
-                null,
-                "${MediaStore.Video.Media.DATE_ADDED} DESC"
-            )?.use { cursor ->
-                val idColumn = cursor.getColumnIndexOrThrow(MediaStore.Video.Media._ID)
-                val nameColumn = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DISPLAY_NAME)
-                val durationColumn = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DURATION)
-                val sizeColumn = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.SIZE)
-                while (cursor.moveToNext()) {
-                    val uri = ContentUris.withAppendedId(
-                        MediaStore.Video.Media.EXTERNAL_CONTENT_URI,
-                        cursor.getLong(idColumn)
-                    )
-                    if (seen.add(uri.toString())) {
-                        found.add(
-                            LocalVideo(
-                                uri,
-                                cursor.getString(nameColumn) ?: "Video",
-                                cursor.getLong(durationColumn),
-                                cursor.getLong(sizeColumn)
+        val volumes = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            MediaStore.getExternalVolumeNames(this).distinct()
+        } else {
+            listOf("external")
+        }
+        for (volume in (volumes + "external").distinct()) {
+            val collection = MediaStore.Video.Media.getContentUri(volume)
+            runCatching {
+                contentResolver.query(
+                    collection,
+                    projection,
+                    null,
+                    null,
+                    "${MediaStore.Video.Media.DATE_ADDED} DESC"
+                )?.use { cursor ->
+                    val idColumn = cursor.getColumnIndexOrThrow(MediaStore.Video.Media._ID)
+                    val nameColumn = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DISPLAY_NAME)
+                    val durationColumn = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.DURATION)
+                    val sizeColumn = cursor.getColumnIndexOrThrow(MediaStore.Video.Media.SIZE)
+                    while (cursor.moveToNext()) {
+                        val uri = ContentUris.withAppendedId(collection, cursor.getLong(idColumn))
+                        if (seen.add(uri.toString())) {
+                            found.add(
+                                LocalVideo(
+                                    uri,
+                                    cursor.getString(nameColumn) ?: "Video",
+                                    cursor.getLong(durationColumn),
+                                    cursor.getLong(sizeColumn)
+                                )
                             )
-                        )
+                        }
                     }
                 }
             }
@@ -188,6 +193,9 @@ class LocalFilesActivity : Activity() {
             view.findViewById<ImageView>(R.id.file_thumb).setImageResource(R.drawable.ic_channel)
             view.findViewById<TextView>(R.id.file_meta).text = buildMeta(item)
             view.contentDescription = item.name
+            view.setOnClickListener {
+                files.getOrNull(position)?.let { LocalFilePlayerActivity.startActivity(this@LocalFilesActivity, it.uri, it.name) }
+            }
             return view
         }
 

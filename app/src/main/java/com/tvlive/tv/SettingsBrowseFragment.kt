@@ -292,7 +292,11 @@ class SettingsBrowseFragment : BrowseFragment() {
             setProgressStyle(ProgressDialog.STYLE_HORIZONTAL)
             max = channels.size
             progress = 0
-            setCancelable(false)
+            setCancelable(true)
+            setOnCancelListener {
+                validationJob?.cancel()
+                progressDialog = null
+            }
             show()
         }
         progressDialog = dialog

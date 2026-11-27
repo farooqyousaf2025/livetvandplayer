@@ -101,7 +101,7 @@
 
     <!-- Local files -->
     <string name="local_files_title">Local Files</string>
-    <string name="local_files_where">Videos found in Download, Movies, Videos, DCIM and Music</string>
+    <string name="local_files_where">All videos from internal storage and connected volumes. Browse folders for audio, USB drives, HDDs and SD cards.</string>
     <string name="local_no_files">No video files found on storage</string>
     <string name="local_permission_required">Storage permission is required to list your videos.\nOpen Settings and allow storage access.</string>
     <string name="local_hint">OK  Play   •   BACK  Return</string>
@@ -109,12 +109,16 @@
     <string name="local_volume_boost">Volume Boost</string>
     <string name="local_boost_on">Volume Boost: ON (Maximum)</string>
     <string name="local_boost_off">Volume Boost: OFF</string>
-    <string name="local_player_hint">OK  Play/Pause   •   ◀ ▶  Previous/Next   •   Mode  Queue Options   •   BACK  Exit</string>
+    <string name="local_player_hint">OK  Play/Pause   •   ▼  Controls   •   ◀ ▶  Previous/Next   •   BACK  Exit</string>
     <string name="local_playing">Playing Local File</string>
     <string name="local_browse_folder">Browse Folders</string>
     <string name="folder_title">Local Folder Browser</string>
     <string name="folder_root">Selected Folder</string>
     <string name="folder_up">Up</string>
+    <string name="folder_device_root">Device Root</string>
+    <string name="folder_storage">Storage / USB / SD</string>
+    <string name="folder_storage_title">Storage Locations</string>
+    <string name="folder_internal_storage">Internal Storage</string>
     <string name="folder_change">Change Folder</string>
     <string name="folder_select_videos">Select Videos</string>
     <string name="folder_select_audio">Select Audio</string>
@@ -127,6 +131,7 @@
     <string name="folder_select_file">Select %1$s</string>
     <string name="folder_empty">This folder has no supported audio or video files</string>
     <string name="folder_access_lost">Folder access is no longer available. Select the folder again.</string>
+    <string name="folder_picker_unavailable">No system folder picker is available on this device.</string>
     <string name="folder_icon">Browse folders</string>
     <string name="queue_previous">Previous</string>
     <string name="queue_next">Next</string>

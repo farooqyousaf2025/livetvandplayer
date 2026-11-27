@@ -41,6 +41,22 @@
             android:textSize="13sp" />
 
         <Button
+            android:id="@+id/folder_device_root"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="@string/folder_device_root"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/folder_storage"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:text="@string/folder_storage"
+            android:textSize="13sp" />
+
+        <Button
             android:id="@+id/folder_change"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

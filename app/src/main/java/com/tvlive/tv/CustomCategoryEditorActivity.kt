@@ -101,7 +101,7 @@ class CustomCategoryEditorActivity : Activity() {
             val target = when {
                 up.isEnabled -> up
                 down.isEnabled -> down
-                else -> null
+                else -> focused.findViewById(R.id.editor_remove)
             }
             if (target != null) {
                 target.requestFocus()
@@ -232,13 +232,10 @@ class CustomCategoryEditorActivity : Activity() {
             return
         }
         Toast.makeText(this, getString(R.string.custom_removed, channel.name), Toast.LENGTH_SHORT).show()
-        focusUrl = null
+        focusUrl = (channelsContainer.getChildAt(index + 1)?.tag as? String)
+            ?: (channelsContainer.getChildAt(index - 1)?.tag as? String)
+        focusAction = ACTION_ROW
         build()
-        channelsContainer.post {
-            val target = index.coerceAtMost(channelsContainer.childCount - 1)
-            if (target >= 0) channelsContainer.getChildAt(target)?.requestFocus()
-            else findViewById<View>(R.id.editor_add).requestFocus()
-        }
     }
 
     private fun showRenameDialog() {

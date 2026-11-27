@@ -58,6 +58,7 @@
             android:id="@+id/local_files_grid"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
+            android:focusable="false"
             android:numColumns="4"
             android:horizontalSpacing="14dp"
             android:verticalSpacing="14dp"

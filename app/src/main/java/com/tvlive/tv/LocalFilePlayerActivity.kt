@@ -63,9 +63,8 @@ class LocalFilePlayerActivity : Activity() {
             ?: intent.getStringArrayListExtra(EXTRA_NAMES)
             ?: arrayListOf(intent.getStringExtra(EXTRA_NAME) ?: getString(R.string.local_badge))
         currentIndex = savedInstanceState?.getInt(STATE_INDEX, 0) ?: 0
-        playbackMode = savedInstanceState?.getInt(STATE_MODE, intent.getIntExtra(EXTRA_MODE, 0))
-            ?.let { LocalPlaybackMode.entries.getOrNull(it) }
-            ?: LocalPlaybackMode.OFF
+        val requestedMode = savedInstanceState?.getInt(STATE_MODE) ?: intent.getIntExtra(EXTRA_MODE, 0)
+        playbackMode = LocalPlaybackMode.entries.getOrNull(requestedMode) ?: LocalPlaybackMode.OFF
         updateModeLabel()
         modeButton.setOnClickListener { cycleMode() }
 
@@ -210,15 +209,16 @@ class LocalFilePlayerActivity : Activity() {
         player = null
     }
 
+    private fun hasControlFocus(): Boolean = when (currentFocus?.id) {
+        R.id.local_boost_button, R.id.local_queue_prev, R.id.local_queue_next, R.id.local_queue_mode -> true
+        else -> false
+    }
+
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
             KeyEvent.KEYCODE_DPAD_CENTER, KeyEvent.KEYCODE_ENTER,
             KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE, KeyEvent.KEYCODE_MEDIA_PLAY -> {
-                if (currentFocus?.id == R.id.local_boost_button ||
-                    currentFocus?.id == R.id.local_queue_prev ||
-                    currentFocus?.id == R.id.local_queue_next ||
-                    currentFocus?.id == R.id.local_queue_mode
-                ) return super.onKeyDown(keyCode, event)
+                if (hasControlFocus()) return super.onKeyDown(keyCode, event)
                 val currentPlayer = player
                 if (errorContainer.visibility == View.VISIBLE || currentPlayer == null) {
                     playCurrent()
@@ -228,10 +228,12 @@ class LocalFilePlayerActivity : Activity() {
                 return true
             }
             KeyEvent.KEYCODE_DPAD_RIGHT, KeyEvent.KEYCODE_MEDIA_NEXT, KeyEvent.KEYCODE_CHANNEL_UP -> {
+                if (hasControlFocus()) return super.onKeyDown(keyCode, event)
                 skip(1)
                 return true
             }
             KeyEvent.KEYCODE_DPAD_LEFT, KeyEvent.KEYCODE_MEDIA_PREVIOUS, KeyEvent.KEYCODE_CHANNEL_DOWN -> {
+                if (hasControlFocus()) return super.onKeyDown(keyCode, event)
                 skip(-1)
                 return true
             }
@@ -240,6 +242,21 @@ class LocalFilePlayerActivity : Activity() {
                 return true
             }
             KeyEvent.KEYCODE_MEDIA_STOP -> finish()
+            KeyEvent.KEYCODE_DPAD_DOWN, KeyEvent.KEYCODE_MENU -> {
+                if (currentFocus == playerView) {
+                    val target = if (nextButton.visibility == View.VISIBLE) nextButton else modeButton
+                    target.requestFocus()
+                    return true
+                }
+                return super.onKeyDown(keyCode, event)
+            }
+            KeyEvent.KEYCODE_DPAD_UP -> {
+                if (hasControlFocus()) {
+                    playerView.requestFocus()
+                    return true
+                }
+                return super.onKeyDown(keyCode, event)
+            }
             else -> return super.onKeyDown(keyCode, event)
         }
         return true

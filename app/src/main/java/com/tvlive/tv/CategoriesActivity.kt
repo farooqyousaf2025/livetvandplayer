@@ -78,9 +78,6 @@ class CategoriesActivity : Activity() {
         categoryList.onItemClickListener = AdapterView.OnItemClickListener { _, _, position, _ ->
             if (position in categories.indices) showCategory(position)
         }
-        channelList.onItemClickListener = AdapterView.OnItemClickListener { _, _, position, _ ->
-            visibleChannels.getOrNull(position)?.let { ChannelPlayerActivity.startActivity(this, it) }
-        }
         restoredPosition = savedInstanceState?.getInt(STATE_CATEGORY, -1) ?: -1
         restoredCategoryScroll = savedInstanceState?.getInt(STATE_CATEGORY_SCROLL, 0) ?: 0
         restoredChannelScroll = savedInstanceState?.getInt(STATE_CHANNEL_SCROLL, 0) ?: 0
@@ -135,42 +132,77 @@ class CategoriesActivity : Activity() {
 
     override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
         when (keyCode) {
-            KeyEvent.KEYCODE_DPAD_RIGHT -> if (categoryList.hasFocus()) {
-                if (visibleChannels.isNotEmpty()) {
-                    gridFocusActive = true
-                    val selected = channelList.selectedItemPosition
-                        .takeIf { it in visibleChannels.indices } ?: 0
-                    pendingChannelFocus = selected
-                    channelList.requestFocus()
-                    channelList.post {
-                        if (pendingChannelFocus == selected) {
-                            val childIndex = (selected - channelList.firstVisiblePosition)
-                                .coerceAtLeast(0)
-                            channelList.getChildAt(childIndex)?.requestFocus()
-                            pendingChannelFocus = -1
+            KeyEvent.KEYCODE_DPAD_RIGHT -> when {
+                categoryList.hasFocus() -> {
+                    if (visibleChannels.isNotEmpty()) {
+                        gridFocusActive = true
+                        val selected = channelList.selectedItemPosition
+                            .takeIf { it in visibleChannels.indices } ?: 0
+                        pendingChannelFocus = selected
+                        channelList.requestFocus()
+                        channelList.post {
+                            if (pendingChannelFocus == selected) {
+                                val childIndex = (selected - channelList.firstVisiblePosition)
+                                    .coerceAtLeast(0)
+                                channelList.getChildAt(childIndex)?.requestFocus()
+                                pendingChannelFocus = -1
+                            }
                         }
                     }
+                    return true
                 }
-                return true
+                gridFocusActive || channelList.hasFocus() -> {
+                    moveChannelFocusHorizontally(1)
+                    return true
+                }
             }
-            KeyEvent.KEYCODE_DPAD_LEFT -> if (gridFocusActive || channelList.hasFocus()) {
-                gridFocusActive = false
-                pendingChannelFocus = -1
-                categoryList.requestFocus()
-                return true
+            KeyEvent.KEYCODE_DPAD_LEFT -> {
+                if (gridFocusActive || channelList.hasFocus()) {
+                    val current = focusedChannelPosition()
+                    val columns = channelList.numColumns.coerceAtLeast(1)
+                    if (current !in visibleChannels.indices || current % columns == 0) {
+                        gridFocusActive = false
+                        pendingChannelFocus = -1
+                        categoryList.requestFocus()
+                        return true
+                    }
+                    moveChannelFocusHorizontally(-1)
+                    return true
+                }
             }
         }
         return super.onKeyDown(keyCode, event)
     }
 
-    private fun moveChannelFocus(offset: Int) {
-        if (visibleChannels.isEmpty()) return
-        val focused = channelList.findFocus()
-        val focusedPosition = channelList.getPositionForView(focused)
-        val current = pendingChannelFocus.takeIf { it in visibleChannels.indices }
+    private fun focusedChannelPosition(): Int {
+        val focusedPosition = channelList.getPositionForView(channelList.findFocus())
+        return pendingChannelFocus.takeIf { it in visibleChannels.indices }
             ?: focusedPosition.takeIf { it in visibleChannels.indices }
             ?: channelList.selectedItemPosition.takeIf { it in visibleChannels.indices }
             ?: 0
+    }
+
+    private fun moveChannelFocusHorizontally(offset: Int) {
+        if (visibleChannels.isEmpty()) return
+        val current = focusedChannelPosition()
+        if (current !in visibleChannels.indices) return
+        val columns = channelList.numColumns.coerceAtLeast(1)
+        val target = current + offset
+        if (target !in visibleChannels.indices || target / columns != current / columns) return
+        pendingChannelFocus = target
+        channelList.setSelection(target)
+        channelList.post {
+            if (pendingChannelFocus == target) {
+                val childIndex = (target - channelList.firstVisiblePosition).coerceAtLeast(0)
+                channelList.getChildAt(childIndex)?.requestFocus()
+                pendingChannelFocus = -1
+            }
+        }
+    }
+
+    private fun moveChannelFocus(offset: Int) {
+        if (visibleChannels.isEmpty()) return
+        val current = focusedChannelPosition()
         if (current !in visibleChannels.indices) return
         val target = current + offset
         if (target !in visibleChannels.indices || target == current) return
@@ -315,6 +347,11 @@ class CategoriesActivity : Activity() {
             val channel = visibleChannels[position]
             view.findViewById<TextView>(R.id.category_channel_name).text = channel.name
             view.contentDescription = channel.name
+            view.setOnClickListener {
+                visibleChannels.getOrNull(position)?.let { channel ->
+                    ChannelPlayerActivity.startActivity(this@CategoriesActivity, channel)
+                }
+            }
             attachFocusScale(view)
             LogoRenderer.loadInto(
                 view.findViewById(R.id.category_channel_logo),
