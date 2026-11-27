@@ -193,7 +193,6 @@ class DashboardActivity : Activity() {
         navContainer.removeAllViews()
         val entries = listOf(
             NavEntry(getString(R.string.nav_home)) { mainScroll.smoothScrollTo(0, 0) },
-            NavEntry(getString(R.string.nav_live_tv)) { openCategories(showAll = true) },
             NavEntry(getString(R.string.nav_categories)) { openCategories() },
             NavEntry(getString(R.string.nav_my_categories)) {
                 startActivity(Intent(this, CustomCategoriesActivity::class.java))
