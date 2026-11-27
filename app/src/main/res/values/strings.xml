@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Farooq Chauhan Personal TV</string>
+    <string name="brand_farooq">Farooq Chauhan</string>
+    <string name="brand_personal_tv">Personal Live TV</string>
+    <string name="brand_personal_tv_hero">Personal Live TV App</string>
+    <string name="brand_tagline">Personal Live TV App</string>
+    <string name="hero_title">Live TV, Your Way</string>
+    <string name="hero_subtitle">Watch Your Favorite TV Channels Anytime, Anywhere!</string>
+    <string name="watch_live_tv">Watch Live TV</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_live_tv">Live TV</string>
+    <string name="nav_categories">Categories</string>
+    <string name="nav_favorites">Favorites</string>
+    <string name="nav_epg">EPG Guide</string>
+    <string name="nav_settings">Settings</string>
+    <string name="nav_about">About</string>
+    <string name="section_live_channels">Live TV Channels</string>
+    <string name="section_sports">Sports</string>
+    <string name="section_news">News</string>
+    <string name="section_entertainment">Entertainment</string>
+    <string name="section_indian">Indian Channels</string>
+    <string name="section_pakistani">Pakistani Channels</string>
+    <string name="view_all">View All »</string>
+    <string name="live_badge">LIVE</string>
+    <string name="no_channels_found">No channels found. Import an M3U/M3U8 file from Settings.</string>
+    <string name="about_message">Farooq Chauhan Personal TV v1.0\n\nLive TV channels from your own M3U/M3U8 playlists, grouped by category, with logo download, dead-link checking and a local video player with Volume Boost.\n\nContact\nCall: +92 311 4791665\nEmail: farooqchauhan@gmail.com\n\nUse Settings to import playlists, check for dead channels, and download logos.\n\nDisclaimer\nThis app does not provide any official stream or channel. All content is supplied by you through your own M3U/M3U8 playlists. You are solely responsible for ensuring your use complies with applicable laws and copyright. We are not responsible for any copyrighted material accessed through this app.</string>
+    <string name="disclaimer_title">Disclaimer</string>
+    <string name="disclaimer_message">This app does not provide any official stream or channel. All content is supplied by you through your own M3U/M3U8 playlists. You are solely responsible for ensuring your use complies with applicable laws and copyright. We are not responsible for any copyrighted material accessed through this app.</string>
+    <string name="contact_phone">Call  +92 311 4791665</string>
+    <string name="contact_email">Email  farooqchauhan@gmail.com</string>
+
+    <!-- Logo download -->
+    <string name="logo_download_title">Download All Channel Logos</string>
+    <string name="logo_download_start">Download Logos</string>
+    <string name="logo_status_ready">Ready to download logos from the internet</string>
+    <string name="logo_status_downloading">Downloading logos — please wait…</string>
+    <string name="logo_status_done">Download complete!</string>
+    <string name="logo_result_text">%1$d logos saved in app storage (%2$d skipped)</string>
+    <string name="logo_counter">%1$d / %2$d</string>
+    <string name="logo_saved_one">Saved: %1$s</string>
+    <string name="logo_missing_one">Not found: %1$s</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Settings</string>
+    <string name="settings_playlists">Playlists</string>
+    <string name="settings_playlist_row">%1$s — %2$d channels  •  %3$s</string>
+    <string name="settings_no_playlists">No playlists found</string>
+    <string name="settings_builtin_tag">Built-in</string>
+    <string name="settings_imported_tag">Imported</string>
+    <string name="settings_import">Import My M3U8 File</string>
+    <string name="settings_check_all">Check Existing M3U8 / M3U Files</string>
+    <string name="settings_check_all_message">Every channel in all playlists will be tested. Channels that do not respond and duplicate links will be removed.\n\nThis can take a few minutes. Continue?</string>
+    <string name="settings_check_start">Check &amp; Clean</string>
+    <string name="settings_check_progress">Checking %1$d / %2$d channels…</string>
+    <string name="settings_playlist_check">Check &amp; clean dead channels</string>
+    <string name="settings_playlist_delete">Delete playlist</string>
+    <string name="settings_check_playlist_message">Test every channel in \"%1$s\" and remove dead links and duplicates?</string>
+    <string name="settings_delete_message">Delete the playlist \"%1$s\"? This cannot be undone.</string>
+    <string name="settings_delete_confirm">Delete</string>
+    <string name="settings_deleted">Deleted \"%1$s\"</string>
+    <string name="settings_recheck">Recheck Channels (Remove Dead Links)</string>
+    <string name="settings_about">About &amp; Contact</string>
+    <string name="settings_back">Back to Channels</string>
+    <string name="settings_version">Farooq Chauhan Personal TV v1.0</string>
+    <string name="settings_recheck_result">Recheck: %1$d active of %2$d channels</string>
+    <string name="settings_check_result">Check done: %1$d active of %2$d channels. Dead and duplicate links were removed.</string>
+    <string name="playlist_recheck">Recheck Channels (Remove Dead Links)</string>
+    <string name="playlist_upload">Upload My M3U8 File</string>
+    <string name="playlist_settings">Settings</string>
+    <string name="playlist_all">All Playlists</string>
+    <string name="playlist_categories">Categories</string>
+    <string name="local_files">Local Files</string>
+    <string name="rechecking">Rechecking channels...</string>
+    <string name="recheck_result">Recheck complete: %1$d total, %2$d active, %3$d dead, %4$d duplicate removed</string>
+    <string name="uploaded_playlist">Imported playlist \"%1$s\" (%2$d channels)</string>
+    <string name="bad_playlist">No channels found in the selected M3U8 file</string>
+    <string name="playing">Playing</string>
+    <string name="provider_name">Farooq Chauhan Personal TV</string>
+    <string name="status_active">Active</string>
+    <string name="status_dead">Dead link</string>
+
+    <!-- Categories -->
+    <string name="categories_sports">Sports</string>
+    <string name="categories_news">News</string>
+    <string name="categories_entertainment">Entertainment</string>
+    <string name="categories_movies">Movies</string>
+    <string name="categories_other">Other</string>
+    <string name="category_row_title">%1$s  (%2$d)</string>
+    <string name="picker_header_count">%1$s  (%2$d)</string>
+    <plurals name="category_channel_title">
+        <item quantity="one">%1$s  •  %2$d channel</item>
+        <item quantity="other">%1$s  •  %2$d channels</item>
+    </plurals>
+
+    <!-- Player -->
+    <string name="playback_error">Unable to play this channel.\n%1$s</string>
+    <string name="stream_ended">Stream ended. Press OK to reload.</string>
+    <string name="player_retry_hint">Press OK to retry</string>
+    <string name="player_hint">◀ ▶  Channel   •   ▲ ▼  Category   •   OK  Play/Pause   •   BACK  Exit</string>
+
+    <!-- Local files -->
+    <string name="local_files_title">Local Files</string>
+    <string name="local_files_where">Videos found in Download, Movies, Videos, DCIM and Music</string>
+    <string name="local_no_files">No video files found on storage</string>
+    <string name="local_permission_required">Storage permission is required to list your videos.\nOpen Settings and allow storage access.</string>
+    <string name="local_hint">OK  Play   •   BACK  Return</string>
+    <string name="local_badge">LOCAL</string>
+    <string name="local_volume_boost">Volume Boost</string>
+    <string name="local_boost_on">Volume Boost: ON (Maximum)</string>
+    <string name="local_boost_off">Volume Boost: OFF</string>
+    <string name="local_player_hint">OK  Play/Pause   •   ◀ ▶  Previous/Next   •   Mode  Queue Options   •   BACK  Exit</string>
+    <string name="local_playing">Playing Local File</string>
+    <string name="local_browse_folder">Browse Folders</string>
+    <string name="folder_title">Local Folder Browser</string>
+    <string name="folder_root">Selected Folder</string>
+    <string name="folder_up">Up</string>
+    <string name="folder_change">Change Folder</string>
+    <string name="folder_select_videos">Select Videos</string>
+    <string name="folder_select_audio">Select Audio</string>
+    <string name="folder_clear">Clear Selection</string>
+    <string name="folder_play_videos">Play All Videos</string>
+    <string name="folder_play_audio">Play All Audio</string>
+    <string name="folder_play_selected">Play Selected</string>
+    <string name="folder_nothing_to_play">No matching files to play</string>
+    <string name="folder_directory">Folder</string>
+    <string name="folder_select_file">Select %1$s</string>
+    <string name="folder_empty">This folder has no supported audio or video files</string>
+    <string name="folder_access_lost">Folder access is no longer available. Select the folder again.</string>
+    <string name="folder_icon">Browse folders</string>
+    <string name="queue_previous">Previous</string>
+    <string name="queue_next">Next</string>
+    <string name="local_repeat_off">Mode: Sequential</string>
+    <string name="local_repeat_once">Mode: Repeat One</string>
+    <string name="local_repeat_all">Mode: Repeat All</string>
+    <string name="local_shuffle">Mode: Shuffle</string>
+    <plurals name="local_file_count">
+        <item quantity="one">%1$d video found</item>
+        <item quantity="other">%1$d videos found</item>
+    </plurals>
+
+    <!-- Logos -->
+    <string name="logo_searching">Searching for channel logo...</string>
+    <string name="logo_found">Logo saved for %1$s</string>
+    <string name="logo_not_found">No logo found for %1$s</string>
+
+    <!-- Custom categories -->
+    <string name="nav_my_categories">My Categories</string>
+    <string name="my_categories_title">My Categories</string>
+    <string name="my_categories_subtitle">Create your own channel line-ups and arrange them in any order.</string>
+    <string name="custom_create">Create New Category</string>
+    <string name="custom_create_action">＋   Create New Category</string>
+    <string name="custom_save_failed">Could not save the category. Please try again.</string>
+    <string name="custom_name_hint">Category name</string>
+    <string name="custom_edit">EDIT ›</string>
+    <string name="custom_empty">No custom categories yet. Select “Create New Category” to build your first line-up.</string>
+    <string name="custom_no_channels">No channels yet. Select “Add Channels” to build this line-up.</string>
+    <string name="custom_add_channels">Add Channels</string>
+    <string name="custom_rename">Rename</string>
+    <string name="custom_delete">Delete Category</string>
+    <string name="custom_delete_message">Delete the category “%1$s”?\n\nYour channels stay in the playlists — only this line-up is removed.</string>
+    <string name="custom_delete_confirm">Delete</string>
+    <string name="custom_deleted">Deleted “%1$s”</string>
+    <string name="custom_added">Added %1$s</string>
+    <string name="custom_removed">Removed %1$s</string>
+    <string name="custom_already_added">Already in this category</string>
+    <string name="custom_picker_title">Add Channels</string>
+    <plurals name="custom_picker_subtitle">
+        <item quantity="one">%1$s   •   %2$d channel</item>
+        <item quantity="other">%1$s   •   %2$d channels</item>
+    </plurals>
+    <string name="custom_add_tag">+ ADD</string>
+    <string name="custom_added_tag">ADDED ✓</string>
+    <string name="custom_done">Done</string>
+    <string name="custom_hint">OK: Open   •   BACK: Return</string>
+    <string name="custom_editor_hint">OK: Play   •   ▶: Move / Remove   •   BACK: Return</string>
+    <string name="custom_picker_hint">OK: Add / Remove   •   BACK: Done</string>
+    <string name="custom_created">Created “%1$s”</string>
+    <string name="custom_renamed">Renamed to “%1$s”</string>
+    <string name="custom_name_required">Please enter a category name</string>
+    <string name="custom_name_exists">A category with this name already exists</string>
+    <string name="custom_section">My • %1$s</string>
+    <plurals name="custom_channel_count">
+        <item quantity="one">%1$d channel</item>
+        <item quantity="other">%1$d channels</item>
+    </plurals>
+</resources>

@@ -1,0 +1,30 @@
+.gradle/
+.kotlin/
+.idea/
+build/
+app/build/
+local.properties
+*.iml
+*.log
+.DS_Store
+
+# Private playlists may contain licensed streams or access tokens.
+m3u8/
+app/src/main/assets/playlists/
+
+# Build artifacts and local device-audit captures.
+*.apk
+*.aab
+/audit*.png
+/custom_*.png
+/clean_dashboard.png
+/screen_*.png
+/zap_*.png
+/category_verified.png
+/music_verified.png
+/music_cards.png
+/music_cards.xml
+/category_verify.xml
+/music_verify.xml
+/card_*.xml
+/u*.xml

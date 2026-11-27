@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/featured_card"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/channel_card_bg"
+    android:focusable="true"
+    android:clickable="true"
+    android:padding="6dp">
+
+    <ImageView
+        android:id="@+id/featured_image"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_channel"
+        android:contentDescription="@null" />
+
+    <TextView
+        android:id="@+id/featured_label"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        android:gravity="center"
+        android:textColor="@color/text_primary"
+        android:textSize="10sp"
+        android:textStyle="bold"
+        android:background="#B3000000"
+        android:padding="3dp"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+</FrameLayout>

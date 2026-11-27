@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Base dark cinematic theme for all TV screens -->
+    <style name="TVTheme" parent="@style/Theme.AppCompat.Leanback">
+        <item name="android:windowBackground">@color/bg_primary</item>
+        <item name="android:colorForeground">@color/text_primary</item>
+        <item name="android:colorBackground">@color/bg_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <!-- Leanback headers panel + brand accents -->
+        <item name="defaultBrandColor">@color/bg_sidebar</item>
+    </style>
+
+    <style name="TVTheme.NoActionBar" parent="TVTheme" />
+</resources>

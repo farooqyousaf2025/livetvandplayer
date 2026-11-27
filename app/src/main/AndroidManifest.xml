@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VIDEO" />
+    <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
+        android:maxSdkVersion="28" />
+
+    <!-- TV support (also allow install on phones for testing). -->
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <application
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:banner="@drawable/tv_banner"
+        android:icon="@drawable/ic_launcher"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/TVTheme"
+        android:usesCleartextTraffic="true"
+        tools:targetApi="36">
+
+        <!-- Main launcher: cinematic dashboard -->
+        <activity
+            android:name=".DashboardActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".ChannelPlayerActivity"
+            android:exported="false"
+            android:theme="@style/TVTheme" />
+
+        <activity
+            android:name=".SettingsActivity"
+            android:exported="false"
+            android:theme="@style/TVTheme" />
+
+        <activity
+            android:name=".CategoriesActivity"
+            android:exported="false"
+            android:theme="@style/TVTheme" />
+
+        <activity
+            android:name=".CustomCategoriesActivity"
+            android:exported="false"
+            android:theme="@style/TVTheme" />
+
+        <activity
+            android:name=".CustomCategoryEditorActivity"
+            android:exported="false"
+            android:theme="@style/TVTheme" />
+
+        <activity
+            android:name=".ChannelPickerActivity"
+            android:exported="false"
+            android:theme="@style/TVTheme" />
+
+        <activity
+            android:name=".LocalFilesActivity"
+            android:exported="false"
+            android:theme="@style/TVTheme" />
+
+        <activity
+            android:name=".LocalFilePlayerActivity"
+            android:exported="false"
+            android:theme="@style/TVTheme" />
+
+        <activity
+            android:name=".LocalFolderBrowserActivity"
+            android:exported="false"
+            android:theme="@style/TVTheme" />
+
+        <activity
+            android:name=".LogoDownloadActivity"
+            android:exported="false"
+            android:theme="@style/TVTheme" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

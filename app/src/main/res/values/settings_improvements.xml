@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_backup_create">Create Playlist Backup</string>
+    <string name="settings_backup_restore">Restore Latest Backup</string>
+    <string name="settings_backup_export">Export / Share Backup</string>
+    <string name="settings_remote_playlists">Remote Playlists</string>
+    <string name="settings_auto_logos">Auto Logo Download: ON</string>
+    <string name="settings_auto_logos_off">Auto Logo Download: OFF</string>
+    <string name="settings_backup_created">Backup created</string>
+    <string name="settings_backup_restored">Latest backup restored</string>
+    <string name="settings_backup_missing">No backup is available yet</string>
+    <string name="settings_backup_failed">Backup operation failed</string>
+    <string name="settings_backup_restore_message">Restore the latest backup? A safety backup of the current playlists and categories will be created first.</string>
+    <string name="settings_validation_all_message">Test every channel in all playlists. Nothing will be changed until you review and confirm the results.</string>
+    <string name="settings_validation_preview_title">Validation Preview</string>
+    <string name="settings_validation_preview_message">Active: %1$d\nConfirmed dead: %2$d\nUnknown / temporarily unavailable: %3$d\nDuplicates: %4$d\n\nUnknown channels will be kept. Only confirmed dead links and duplicates will be removed after confirmation.</string>
+    <string name="settings_validation_dead_names">Confirmed dead channels:\n%1$s</string>
+    <string name="settings_validation_apply">Apply Safe Cleanup</string>
+    <string name="settings_validation_done">Cleanup complete: %1$d channels kept, %2$d confirmed dead removed, %3$d unknown kept, %4$d duplicates removed.</string>
+    <string name="settings_validation_failed">Channel validation failed. No playlists were changed.</string>
+    <string name="settings_validation_playlist_message">Test every channel in “%1$s”. Nothing will be changed until you review and confirm the results.</string>
+    <string name="settings_auto_logos_enabled">Automatic logo downloads enabled</string>
+    <string name="settings_auto_logos_disabled">Automatic logo downloads disabled</string>
+    <string name="settings_remote_add">Add Remote Playlist</string>
+    <string name="settings_remote_empty">No remote playlists configured</string>
+    <string name="settings_remote_name_hint">Playlist name</string>
+    <string name="settings_remote_url_hint">https://example.com/playlist.m3u8</string>
+    <string name="settings_remote_hours_hint">Refresh interval in hours (1–168)</string>
+    <string name="settings_remote_default_hours" translatable="false">24</string>
+    <string name="settings_remote_auto">Refresh automatically</string>
+    <string name="settings_remote_invalid">Enter a name and a valid HTTP or HTTPS URL</string>
+    <string name="settings_remote_added">Remote playlist added</string>
+    <string name="settings_remote_refresh">Refresh Now</string>
+    <string name="settings_remote_auto_on">Auto Refresh: ON</string>
+    <string name="settings_remote_auto_off">Auto Refresh: OFF</string>
+    <string name="settings_remote_delete">Delete Remote Playlist</string>
+    <string name="settings_remote_deleted">Remote playlist deleted</string>
+    <string name="settings_remote_refreshed">Remote playlist refreshed</string>
+    <string name="settings_remote_refresh_failed">Could not refresh the remote playlist</string>
+    <string name="settings_remote_delete_message">Delete “%1$s” from remote playlist management? Its downloaded playlist file will be kept.</string>
+</resources>

@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg_primary"
+    android:paddingStart="32dp"
+    android:paddingEnd="32dp"
+    android:paddingTop="20dp"
+    android:paddingBottom="12dp">
+
+    <TextView
+        android:id="@+id/editor_title"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/text_primary"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:maxLines="1"
+        android:ellipsize="end" />
+
+    <TextView
+        android:id="@+id/editor_count"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="3dp"
+        android:textColor="@color/accent_yellow"
+        android:textSize="13sp" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/editor_toolbar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/editor_add"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:text="@string/custom_add_channels"
+                android:textColor="@color/bg_primary"
+                android:textStyle="bold"
+                android:textSize="13sp"
+                android:background="@drawable/action_button_bg"
+                android:paddingStart="18dp"
+                android:paddingEnd="18dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:layout_marginEnd="10dp" />
+
+            <Button
+                android:id="@+id/editor_rename"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:text="@string/custom_rename"
+                android:textColor="@color/chip_text_color"
+                android:textSize="13sp"
+                android:background="@drawable/chip_button_bg"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:layout_marginEnd="10dp" />
+
+            <Button
+                android:id="@+id/editor_delete"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:text="@string/custom_delete"
+                android:textColor="@color/chip_danger_text_color"
+                android:textSize="13sp"
+                android:background="@drawable/chip_button_bg"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:layout_marginEnd="10dp" />
+
+            <Button
+                android:id="@+id/editor_done"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:text="@string/custom_done"
+                android:textColor="@color/chip_text_color"
+                android:textSize="13sp"
+                android:background="@drawable/chip_button_bg"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:minWidth="0dp"
+                android:minHeight="0dp" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="12dp">
+
+        <ScrollView
+            android:id="@+id/editor_scroll"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false">
+
+            <LinearLayout
+                android:id="@+id/editor_channels"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:paddingBottom="12dp" />
+        </ScrollView>
+
+        <TextView
+            android:id="@+id/editor_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:text="@string/custom_no_channels"
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp"
+            android:padding="32dp"
+            android:visibility="gone" />
+    </FrameLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:text="@string/custom_editor_hint"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp"
+        android:paddingTop="6dp" />
+</LinearLayout>
