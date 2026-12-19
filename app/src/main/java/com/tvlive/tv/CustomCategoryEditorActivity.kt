@@ -82,6 +82,13 @@ class CustomCategoryEditorActivity : Activity() {
         ) build()
     }
 
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && currentFocus == null) {
+            restoreFocus(channelsContainer.childCount == 0)
+        }
+    }
+
     override fun onDestroy() {
         buildJob?.cancel()
         scope.cancel()

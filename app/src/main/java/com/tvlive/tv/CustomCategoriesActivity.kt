@@ -36,6 +36,7 @@ class CustomCategoriesActivity : Activity() {
     private var buildJob: Job? = null
     private var builtVersion = -1
     private var builtPlaylistVersion = -1
+    private var lastOpenedId: String? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -49,6 +50,15 @@ class CustomCategoriesActivity : Activity() {
         if (builtVersion != CustomCategoryStore.version ||
             builtPlaylistVersion != PlaylistStore.version
         ) build()
+    }
+
+    override fun onWindowFocusChanged(hasFocus: Boolean) {
+        super.onWindowFocusChanged(hasFocus)
+        if (hasFocus && currentFocus == null) {
+            val target = lastOpenedId?.let { listContainer.findViewWithTag<View>(it) }
+                ?: listContainer.getChildAt(0)
+            target?.requestFocus()
+        }
     }
 
     override fun onDestroy() {
@@ -204,6 +214,7 @@ class CustomCategoriesActivity : Activity() {
     }
 
     private fun openEditor(id: String) {
+        lastOpenedId = id
         startActivity(
             Intent(this, CustomCategoryEditorActivity::class.java)
                 .putExtra(CustomCategoryEditorActivity.EXTRA_ID, id)

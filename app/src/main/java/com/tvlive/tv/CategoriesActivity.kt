@@ -48,10 +48,10 @@ class CategoriesActivity : Activity() {
     private var pendingChannelFocus = -1
     private var gridFocusActive = false
 
-    private val requestedCategory = intent?.getStringExtra(EXTRA_CATEGORY)
-    private val requestedCustomId = intent?.getStringExtra(EXTRA_CUSTOM_ID)
-    private val requestedSource = intent?.getStringExtra(EXTRA_SOURCE)
-    private val showAll = intent?.getBooleanExtra(EXTRA_SHOW_ALL, false) == true
+    private val requestedCategory: String? by lazy { intent?.getStringExtra(EXTRA_CATEGORY) }
+    private val requestedCustomId: String? by lazy { intent?.getStringExtra(EXTRA_CUSTOM_ID) }
+    private val requestedSource: String? by lazy { intent?.getStringExtra(EXTRA_SOURCE) }
+    private val showAll: Boolean by lazy { intent?.getBooleanExtra(EXTRA_SHOW_ALL, false) == true }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
